@@ -54,7 +54,7 @@ class ScanTests(unittest.TestCase):
         self.put('copy.txt', b'abc')
         stream = io.StringIO()
         with contextlib.redirect_stdout(stream):
-            self.assertEqual(main([str(self.root), '--json']), 0)
+            self.assertEqual(main([str(self.root), '--json']), 0, stream.getvalue())
         self.assertIn('中文.txt', json.loads(stream.getvalue())['groups'][0]['files'])
 
     def test_invalid_directory(self):
